@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Signed in</title>
+<p>You can close this window and return to Swifty Companion.</p>
+<script>
+  // Gives the answer from 42 to the app (required by flutter_web_auth_2).
+  const url = window.location.href;
+  if (window.opener) {
+    window.opener.postMessage({ 'flutter-web-auth-2': url }, window.location.origin);
+  } else {
+    localStorage.setItem('flutter-web-auth-2', url);
+  }
+  window.close();
+</script>
+</html>

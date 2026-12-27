@@ -1,0 +1,11 @@
+# Only used by `flutter run` on the web. The 42 API refuses calls made directly
+# by a web page (no CORS), so the development server forwards them.
+server:
+  proxy:
+    - target: "https://api.intra.42.fr/"
+      prefix: "/v2/"
+    - target: "https://api.intra.42.fr/"
+      prefix: "/oauth/token"
+    # Profile pictures
+    - target: "https://cdn.intra.42.fr/"
+      prefix: "/users/"
