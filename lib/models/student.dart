@@ -36,7 +36,7 @@ class Student {
     this.projects = const [],
   });
 
-  /// Reads the answer of `/v2/me` and `/v2/users/:login`.
+  /// Reads the answer of `/v2/users/:login`.
   factory Student.fromJson(Map<String, dynamic> json) {
     final cursus = _mainCursus(_maps(json['cursus_users']));
     final image = json['image'];

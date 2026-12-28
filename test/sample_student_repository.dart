@@ -15,9 +15,6 @@ class SampleStudentRepository implements StudentRepository {
   final Duration delay;
 
   @override
-  Future<Student> me() => byLogin('jdoe');
-
-  @override
   Future<Uint8List?> photo(Student student) async => null;
 
   @override
