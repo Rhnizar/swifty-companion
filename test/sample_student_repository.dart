@@ -36,6 +36,7 @@ const _students = {
     wallet: 120,
     evaluationPoints: 5,
     email: 'jdoe@student.42.fr',
+    phone: 'hidden',
     skills: [
       Skill('Unix', 8.35),
       Skill('Rigor', 7.80),
@@ -61,6 +62,7 @@ const _students = {
     wallet: 35,
     evaluationPoints: 2,
     email: 'asmith@student.42.fr',
+    phone: '+33 6 00 00 00 00',
     location: 'e1r4p7',
     skills: [
       Skill('Unix', 5.12),

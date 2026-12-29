@@ -51,6 +51,7 @@ void main() {
     await _search(tester, ' JDoe ');
     expect(find.text('Jane Doe'), findsOneWidget);
     expect(find.text('Level 7.42'), findsOneWidget);
+    expect(find.text('Hidden'), findsOneWidget);
     expect(find.text('Unavailable'), findsOneWidget);
     expect(find.text('35%'), findsOneWidget);
     expect(find.bySemanticsLabel('Profile picture'), findsOneWidget);
@@ -64,6 +65,7 @@ void main() {
     await _open(tester);
     await _search(tester, 'asmith');
     expect(find.text('Alex Smith'), findsOneWidget);
+    expect(find.text('+33 6 00 00 00 00'), findsOneWidget);
     await tester.tap(find.text('Search'));
     await tester.pumpAndSettle();
     expect(find.text('Find a 42 student'), findsOneWidget);

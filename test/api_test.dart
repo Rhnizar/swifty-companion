@@ -58,6 +58,7 @@ final _userJson = <String, dynamic>{
   'login': 'jdoe',
   'usual_full_name': 'Jané Doe',
   'email': 'jdoe@student.42.fr',
+  'phone': 'hidden',
   'location': null,
   'wallet': 120,
   'correction_point': 5,
@@ -121,12 +122,14 @@ void main() {
       expect(student.projects.map((p) => p.name), ['Philosophers', 'Libft']);
       expect(student.projects.map((p) => p.passed), [false, true]);
       expect(student.imageUrl, 'https://img/m.jpg');
+      expect(student.phone, 'hidden');
       expect(student.location, isNull);
     });
 
     test('can have almost everything missing', () {
       final student = Student.fromJson({'login': 'new', 'image': null});
       expect(student.displayName, 'new');
+      expect(student.phone, isNull);
       expect(student.level, 0);
       expect(student.projects, isEmpty);
     });
