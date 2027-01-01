@@ -15,6 +15,7 @@ A Flutter app that shows 42 students' profiles, using the 42 API (v2).
 | Where | Command |
 |---|---|
 | Android | `flutter run --dart-define-from-file=.env` |
+| Android APK | `bash build_apk.sh`, then install `build/app/outputs/flutter-apk/app-release.apk` |
 | Web (development only) | `bash run_me.sh`, then open http://127.0.0.1:8080 |
 
 Restart the command after changing `.env`.
