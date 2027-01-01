@@ -9,16 +9,10 @@ const _mutedStyle = TextStyle(fontSize: 14, color: AppColors.muted);
 
 /// Photo, name, level and details.
 class ProfileSummary extends StatelessWidget {
-  const ProfileSummary({
-    super.key,
-    required this.student,
-    this.photo,
-    this.onSignOut,
-  });
+  const ProfileSummary({super.key, required this.student, this.photo});
 
   final Student student;
   final Future<Uint8List?>? photo;
-  final VoidCallback? onSignOut;
 
   @override
   Widget build(BuildContext context) {
@@ -50,12 +44,6 @@ class ProfileSummary extends StatelessWidget {
                       color: AppColors.muted,
                     ),
                   ),
-                  if (onSignOut != null)
-                    TextButton(
-                      onPressed: onSignOut,
-                      style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                      child: const Text('Sign out'),
-                    ),
                 ],
               ),
             ),
@@ -81,6 +69,7 @@ class ProfileSummary extends StatelessWidget {
         _Bar(percent: percent, height: 10),
         const SizedBox(height: 18),
         _Detail('Email', student.email),
+        _Detail('Mobile', student.phone == 'hidden' ? 'Hidden' : student.phone),
         _Detail('Location', student.location),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,

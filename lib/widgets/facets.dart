@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// The decorative angular pattern on the sign-in screen.
+/// The decorative angular pattern on the search screen.
 class Facets extends StatelessWidget {
   const Facets({super.key});
 

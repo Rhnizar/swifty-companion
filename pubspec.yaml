@@ -1,5 +1,5 @@
 name: swifty_companion
-description: "A new Flutter project."
+description: "42 student profiles, skills and projects."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -35,9 +35,6 @@ dependencies:
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.8
   http: ^1.7.0
-  flutter_web_auth_2: ^6.1.0
-  flutter_secure_storage: ^11.2.0
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -48,11 +45,6 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
-
-# For information on the generic Dart part of this file, see the
-# following page: https://dart.dev/tools/pub/pubspec
-
-# The following section is specific to Flutter packages.
 flutter:
 
   # The following line ensures that the Material Icons font is

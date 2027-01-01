@@ -4,29 +4,25 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 
 import '../models/student.dart';
-import 'auth_service.dart';
 import 'student_repository.dart';
+import 'token_service.dart';
 
 /// Gets students from the 42 API (v2).
 class ApiStudentRepository implements StudentRepository {
   ApiStudentRepository({
-    required this._auth,
+    required this._tokens,
     required this._client,
     required this._apiBase,
     required this._photoBase,
   });
 
-  static const _timeout = Duration(seconds: 15);
   static const _photoHost = 'cdn.intra.42.fr';
   static final _validLogin = RegExp(r'^[a-z0-9_-]+$');
 
-  final AuthService _auth;
+  final TokenService _tokens;
   final http.Client _client;
   final Uri _apiBase;
   final Uri _photoBase;
-
-  @override
-  Future<Student> me() => _load('/v2/me');
 
   @override
   Future<Student> byLogin(String login) async {
@@ -49,7 +45,7 @@ class ApiStudentRepository implements StudentRepository {
       return null;
     }
     try {
-      final token = await _auth.accessToken();
+      final token = await _tokens.accessToken();
       final response = await _get(_photoBase.replace(path: url.path), token);
       return response.statusCode == 200 ? response.bodyBytes : null;
     } on StudentException {
@@ -60,15 +56,15 @@ class ApiStudentRepository implements StudentRepository {
 
   Future<Student> _load(String path) async {
     final url = _apiBase.replace(path: path);
-    var token = await _auth.accessToken();
+    var token = await _tokens.accessToken();
     var response = await _get(url, token);
     if (response.statusCode == 401) {
-      token = await _auth.accessToken(rejected: token);
+      token = await _tokens.accessToken(rejected: token);
       response = await _get(url, token);
     }
     final error = switch (response.statusCode) {
       200 => null,
-      401 => StudentError.sessionEnded,
+      401 => StudentError.unauthorized,
       403 => StudentError.forbidden,
       404 => StudentError.notFound,
       429 => StudentError.rateLimited,
@@ -86,8 +82,6 @@ class ApiStudentRepository implements StudentRepository {
   }
 
   Future<http.Response> _get(Uri url, String token) => sendRequest(
-    () => _client
-        .get(url, headers: {'Authorization': 'Bearer $token'})
-        .timeout(_timeout),
+    () => _client.get(url, headers: {'Authorization': 'Bearer $token'}),
   );
 }

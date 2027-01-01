@@ -30,13 +30,14 @@ class Student {
     required this.wallet,
     required this.evaluationPoints,
     this.email,
+    this.phone,
     this.location,
     this.imageUrl,
     this.skills = const [],
     this.projects = const [],
   });
 
-  /// Reads the answer of `/v2/me` and `/v2/users/:login`.
+  /// Reads the answer of `/v2/users/:login`.
   factory Student.fromJson(Map<String, dynamic> json) {
     final cursus = _mainCursus(_maps(json['cursus_users']));
     final image = json['image'];
@@ -47,6 +48,7 @@ class Student {
       displayName:
           _text(json['usual_full_name']) ?? _text(json['displayname']) ?? login,
       email: _text(json['email']),
+      phone: _text(json['phone']),
       location: _text(json['location']),
       imageUrl:
           (versions is Map ? _text(versions['medium']) : null) ??
@@ -73,6 +75,9 @@ class Student {
 
   /// These can be missing in the 42 API.
   final String? email;
+
+  /// 42 sends the word `hidden` instead of a number it keeps private.
+  final String? phone;
   final String? location;
   final String? imageUrl;
 

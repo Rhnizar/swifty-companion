@@ -9,7 +9,8 @@ enum StudentError {
   timeout('The 42 API didn’t answer. Try again.'),
   rateLimited('Too many searches. Wait a moment, then try again.'),
   forbidden('You don’t have access to this student.'),
-  sessionEnded('Your session has ended. Sign in with 42 again.'),
+  unauthorized('42 refused the app’s UID and secret. Check the .env file.'),
+  notConfigured('The 42 UID and secret are missing. Fill in the .env file.'),
   server('The 42 API is having problems. Try again in a few minutes.');
 
   const StudentError(this.message);
@@ -25,9 +26,6 @@ class StudentException implements Exception {
 
 /// Where the screens get students from.
 abstract interface class StudentRepository {
-  /// The signed-in user.
-  Future<Student> me();
-
   /// Throws a [StudentException] when the student can't be loaded.
   Future<Student> byLogin(String login);
 
